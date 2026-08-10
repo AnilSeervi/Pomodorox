@@ -1,116 +1,66 @@
-import React, { useState } from "react"
+import { useState } from "react"
+import { Dialog, Separator, VisuallyHidden } from "radix-ui"
+import { GearIcon } from "@radix-ui/react-icons"
 import TimeInput from "../Components/TimeInput"
 import SetLongBreakInt from "../Components/SetLongBreakInt"
-import Typography from "@mui/material/Typography"
-import { Divider } from "@mui/material"
-import { Button } from "@mui/material"
 import AutoStart from "../Components/AutoStart"
 import ThemeColor from "../Components/ThemeColor"
 import ThemeMode from "../Components/ThemeMode"
-import Grow from "@mui/material/Grow"
-import IconButton from "@mui/material/IconButton"
-import SettingsRoundedIcon from "@mui/icons-material/SettingsRounded"
-import Dialog from "@mui/material/Dialog"
-import DialogActions from "@mui/material/DialogActions"
-import DialogContent from "@mui/material/DialogContent"
-import DialogContentText from "@mui/material/DialogContentText"
-import DialogTitle from "@mui/material/DialogTitle"
-import { TransitionProps } from "@mui/material/transitions"
 import Notification from "../Components/Notification"
 import Volume from "../Components/Volume"
-import { Theme } from "@mui/material/styles"
-import { styled, SxProps } from "@mui/system"
-
-interface DivProps {
-	sx?: SxProps
-}
-
-const Div = styled("div")<DivProps>({
-	display: "flex",
-	justifyContent: "space-evenly",
-	margin: "0.5rem 0",
-	"& .MuiTextField-root": {
-		margin: 4,
-		width: "18ch",
-		maxWidth: "30ch",
-		"& .MuiFormLabel-root": {
-			fontSize: "clamp(0.9rem,3vw,1rem)",
-		},
-	},
-})
-
-const Transition = React.forwardRef(function Transition(
-	props: TransitionProps & {
-		children: React.ReactElement<any, any>
-	},
-	ref: React.Ref<unknown>
-) {
-	return <Grow ref={ref} {...props} />
-})
 
 const Settings = () => {
 	const [open, setOpen] = useState(false)
-	const handleClickOpen = () => {
-		setOpen(true)
-	}
-	const handleClose = () => {
-		setOpen(false)
-	}
+
 	return (
-		<>
-			<IconButton
-				sx={{
-					position: "absolute",
-					top: (theme: Theme) => theme.spacing(1),
-					right: (theme: Theme) => theme.spacing(1),
-				}}
-				onClick={handleClickOpen}
-			>
-				<SettingsRoundedIcon />
-			</IconButton>
-			<Dialog
-				sx={{
-					"& .MuiPaper-root": {
-						backgroundImage: "none",
-						margin: "10px",
-					},
-				}}
-				open={open}
-				keepMounted
-				TransitionComponent={Transition}
-				onClose={handleClose}
-				aria-labelledby="Timer Settings Dialog"
-				aria-describedby="Set Timer duration and theme"
-			>
-				<DialogTitle>Settings</DialogTitle>
-				<DialogContent dividers>
-					<DialogContentText component="section">
-						<Typography variant="subtitle1">
-							Duration <Typography variant="caption">(Minutes)</Typography>
-						</Typography>
-						<Div>
+		<Dialog.Root open={open} onOpenChange={setOpen}>
+			<Dialog.Trigger asChild>
+				<button
+					type="button"
+					className="icon-btn settings-btn"
+					aria-label="Timer Settings"
+				>
+					<GearIcon />
+				</button>
+			</Dialog.Trigger>
+			<Dialog.Portal>
+				<Dialog.Overlay className="dialog-overlay" />
+				<Dialog.Content className="dialog-content">
+					<Dialog.Title className="dialog-title">Settings</Dialog.Title>
+					<VisuallyHidden.Root asChild>
+						<Dialog.Description>
+							Set Timer duration and theme
+						</Dialog.Description>
+					</VisuallyHidden.Root>
+					<section className="dialog-body">
+						<p className="subtitle1">
+							Duration <span className="caption">(Minutes)</span>
+						</p>
+						<div className="time-input">
 							<TimeInput />
-						</Div>
-						<Divider sx={{ margin: "1rem 0" }} />
+						</div>
+						<Separator.Root className="separator" />
 						<SetLongBreakInt />
-						<Divider sx={{ margin: "1rem 0" }} />
+						<Separator.Root className="separator" />
 						<AutoStart />
-						<Divider sx={{ margin: "1rem 0" }} />
+						<Separator.Root className="separator" />
 						<ThemeColor />
-						<Divider sx={{ margin: "1rem 0" }} />
+						<Separator.Root className="separator" />
 						<ThemeMode />
-						<Divider sx={{ margin: "1rem 0" }} />
+						<Separator.Root className="separator" />
 						<Notification />
 						<Volume />
-					</DialogContentText>
-				</DialogContent>
-				<DialogActions>
-					<Button variant="outlined" color="inherit" onClick={handleClose}>
-						OK
-					</Button>
-				</DialogActions>
-			</Dialog>
-		</>
+					</section>
+					<div className="dialog-actions">
+						<Dialog.Close asChild>
+							<button type="button" className="btn btn--outlined">
+								OK
+							</button>
+						</Dialog.Close>
+					</div>
+				</Dialog.Content>
+			</Dialog.Portal>
+		</Dialog.Root>
 	)
 }
 

@@ -1,65 +1,49 @@
-import { useMemo, useEffect, useState, useCallback } from "react"
-import Typography from "@mui/material/Typography"
-import Slider from "@mui/material/Slider"
-import { styled } from "@mui/system"
-
-const root = document.documentElement
+import { useCallback } from "react"
+import { Slider } from "radix-ui"
+import { useTimerContext } from "../Hooks/Context"
 
 const hslArray = Array(360)
 	.fill(0)
 	.map((_, i) => `hsl(${i},100%,50%)`)
 
-const CustomSlider = styled(Slider)({
-	"& .MuiSlider-rail": {
-		background: `linear-gradient(to right,${hslArray})`,
-		opacity: 1,
-	},
-	"& .MuiSlider-track": {
-		background: "transparent",
-		border: "none",
-	},
-	"& .MuiSlider-valueLabel": {
-		color: "#121212",
-	},
-})
+const railGradient = `linear-gradient(to right,${hslArray})`
 
 const ThemeColor = () => {
-	const [themeClr, setThemeClr] = useState(
-		JSON.parse(localStorage.getItem("themeClr") || "200")
-	)
+	const { themeClr, setThemeClr } = useTimerContext()
 
-	const useStyles = useMemo(
-		() => ({
-			"& .MuiSlider-thumb": {
-				background: `hsl(${themeClr},60%,65%)`,
-			},
-			"& .MuiSlider-valueLabel": {
-				background: `hsl(${themeClr},60%,65%)`,
-			},
-		}),
-		[themeClr]
-	)
+	const clr = `hsl(${themeClr},60%,65%)`
 
-	useEffect(() => {
-		localStorage.setItem("themeClr", themeClr)
-		root.style.setProperty("--themeClr", `hsl(${themeClr},60%,65%)`)
-	}, [themeClr])
-	const handleClrChange = useCallback((e: Event, value: number | number[]) => {
-		setThemeClr(value)
+	const handleClrChange = useCallback((value: number[]) => {
+		setThemeClr(value[0])
 	}, [])
+
 	return (
 		<>
-			<Typography variant="subtitle1">Theme Color</Typography>
-			<CustomSlider
-				sx={{ ...useStyles }}
-				valueLabelDisplay="auto"
-				value={themeClr}
+			<p className="subtitle1">Theme Color</p>
+			<Slider.Root
+				className="slider hue-slider"
+				value={[themeClr]}
 				step={1}
-				onChange={handleClrChange}
 				min={0}
 				max={360}
-				aria-label="Set Theme Color"
-			/>
+				onValueChange={handleClrChange}
+			>
+				<Slider.Track
+					className="slider-track"
+					style={{ background: railGradient }}
+				>
+					<Slider.Range className="slider-range" />
+				</Slider.Track>
+				<Slider.Thumb
+					className="slider-thumb"
+					style={{ backgroundColor: clr }}
+					aria-label="Set Theme Color"
+				>
+					<span className="slider-label" style={{ backgroundColor: clr }}>
+						{themeClr}
+					</span>
+				</Slider.Thumb>
+			</Slider.Root>
 		</>
 	)
 }

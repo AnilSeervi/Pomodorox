@@ -20,6 +20,9 @@ const Context = ({ children }: Props) => {
 	const [dark, setDark] = useState<number>(() =>
 		JSON.parse(localStorage.getItem("dark") || "0")
 	)
+	const [themeClr, setThemeClr] = useState<number>(() =>
+		JSON.parse(localStorage.getItem("themeClr") || "200")
+	)
 	const [longBreakInt, setLongBreakInt] = useState<number>(4)
 	const [autoBreak, setAutoBreak] = useState<boolean>(false)
 	const [autoStart, setAutoStart] = useState<boolean>(false)
@@ -28,6 +31,12 @@ const Context = ({ children }: Props) => {
 	useEffect(() => {
 		setDisplayTime({ ...time })
 	}, [time])
+	// Lives here, not in <ThemeColor />, so the colour is applied even while
+	// Settings is closed.
+	useEffect(() => {
+		localStorage.setItem("themeClr", String(themeClr))
+		root.style.setProperty("--themeClr", `hsl(${themeClr},60%,65%)`)
+	}, [themeClr])
 	return (
 		<timerContext.Provider
 			value={{
@@ -40,6 +49,8 @@ const Context = ({ children }: Props) => {
 				setTimerState,
 				dark,
 				setDark,
+				themeClr,
+				setThemeClr,
 				longBreakInt,
 				setLongBreakInt,
 				isPlaying,

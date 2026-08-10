@@ -1,41 +1,32 @@
-import React, { useEffect } from "react"
-import Typography from "@mui/material/Typography"
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup"
-import ToggleButton from "@mui/material/ToggleButton"
-import Brightness7Icon from "@mui/icons-material/Brightness7"
-import Brightness4Icon from "@mui/icons-material/Brightness4"
+import { ToggleGroup } from "radix-ui"
+import { MoonIcon, SunIcon } from "@radix-ui/react-icons"
 import { useTimerContext } from "../Hooks/Context"
 
 const ThemeMode = () => {
-	const { dark, setDark, root } = useTimerContext()
-	useEffect(() => {
-		root.style.setProperty("--invert", `${dark ? 0 : 1}`)
-	}, [dark])
-	const handleThemeModeChange = (
-		e: React.MouseEvent<HTMLElement, MouseEvent>,
-		newValue: string
-	) => {
-		if (newValue !== null) {
+	const { dark, setDark } = useTimerContext()
+	const handleThemeModeChange = (newValue: string) => {
+		if (newValue !== "") {
 			setDark(parseInt(newValue))
 			localStorage.setItem("dark", newValue)
 		}
 	}
 	return (
-		<div className="themeMode">
-			<Typography variant="subtitle1"> Theme Mode</Typography>
-			<ToggleButtonGroup
-				size="small"
+		<div className="setting-row">
+			<p className="subtitle1">Theme Mode</p>
+			<ToggleGroup.Root
+				type="single"
+				className="toggle-group"
 				value={dark ? "1" : "0"}
-				exclusive
-				onChange={handleThemeModeChange}
+				onValueChange={handleThemeModeChange}
+				aria-label="Theme Mode"
 			>
-				<ToggleButton value="0">
-					<Brightness7Icon />
-				</ToggleButton>
-				<ToggleButton value="1">
-					<Brightness4Icon />
-				</ToggleButton>
-			</ToggleButtonGroup>
+				<ToggleGroup.Item className="toggle-item" value="0" aria-label="Light">
+					<SunIcon />
+				</ToggleGroup.Item>
+				<ToggleGroup.Item className="toggle-item" value="1" aria-label="Dark">
+					<MoonIcon />
+				</ToggleGroup.Item>
+			</ToggleGroup.Root>
 		</div>
 	)
 }

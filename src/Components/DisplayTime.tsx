@@ -1,6 +1,5 @@
 import { getTime } from "../Helpers/getTime"
 import { useTimerContext } from "../Hooks/Context"
-import Typography from "@mui/material/Typography"
 import { AppContext, Timer } from "../Types/context"
 
 interface DisplayTimeProps extends Timer {
@@ -18,7 +17,7 @@ const DisplayTime = ({
 	const { timerState } = useTimerContext()
 	return (
 		<>
-			<Typography variant="h1" id="display">
+			<h1 id="display">
 				{timerState === "focus"
 					? getTime(focus)
 					: timerState === "shortbreak"
@@ -26,13 +25,12 @@ const DisplayTime = ({
 					: timerState === "longbreak"
 					? getTime(longbreak)
 					: 0}
-			</Typography>
+			</h1>
 			{!!+longBreakInt && (
-				<Typography
+				<p
 					id="display_counter"
-					variant="subtitle1"
-					color="textSecondary"
-				>{`${counter}/${longBreakInt}`}</Typography>
+					className="subtitle1"
+				>{`${counter}/${longBreakInt}`}</p>
 			)}
 		</>
 	)
