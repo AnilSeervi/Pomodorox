@@ -10,6 +10,8 @@ export interface AppContext {
 	setTimerState: setState<string>
 	dark: number
 	setDark: setState<number>
+	themeClr: number
+	setThemeClr: setState<number>
 	longBreakInt: number
 	setLongBreakInt: setState<number>
 	isPlaying: boolean
@@ -25,7 +27,9 @@ export interface AppContext {
 
 export interface SoundContext {
 	sound: HTMLAudioElement
-	setSound: (state: HTMLAudioElement) => void
+	setSound: setState<HTMLAudioElement>
+	volume: number
+	setVolume: setState<number>
 }
 
 export interface Timer {

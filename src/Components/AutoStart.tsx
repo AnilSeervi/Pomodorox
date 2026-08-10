@@ -1,62 +1,54 @@
-import React from "react"
-import Typography from "@mui/material/Typography"
-import DoneRoundedIcon from "@mui/icons-material/DoneRounded"
-import ClearRoundedIcon from "@mui/icons-material/ClearRounded"
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup"
-import ToggleButton from "@mui/material/ToggleButton"
+import { ToggleGroup } from "radix-ui"
+import { CheckIcon, Cross2Icon } from "@radix-ui/react-icons"
 import { useTimerContext } from "../Hooks/Context"
 
 const AutoStart = () => {
 	const { autoStart, setAutoBreak, autoBreak, setAutoStart } = useTimerContext()
-	const handleBreakChange = (
-		e: React.MouseEvent<HTMLElement, MouseEvent>,
-		newValue: string
-	) => {
-		if (newValue !== null) {
+	const handleBreakChange = (newValue: string) => {
+		if (newValue !== "") {
 			setAutoBreak(!!parseInt(newValue))
 		}
 	}
-	const handleStartChange = (
-		e: React.MouseEvent<HTMLElement, MouseEvent>,
-		newValue: string
-	) => {
-		if (newValue !== null) {
+	const handleStartChange = (newValue: string) => {
+		if (newValue !== "") {
 			setAutoStart(!!parseInt(newValue))
 		}
 	}
 	return (
 		<>
-			<div className="autoBreak">
-				<Typography variant="subtitle1">Auto Start Breaks</Typography>
-				<ToggleButtonGroup
-					size="small"
+			<div className="setting-row setting-row--tight">
+				<p className="subtitle1">Auto Start Breaks</p>
+				<ToggleGroup.Root
+					type="single"
+					className="toggle-group"
 					value={autoBreak ? "1" : "0"}
-					exclusive
-					onChange={handleBreakChange}
+					onValueChange={handleBreakChange}
+					aria-label="Auto Start Breaks"
 				>
-					<ToggleButton value="0">
-						<ClearRoundedIcon />
-					</ToggleButton>
-					<ToggleButton value="1">
-						<DoneRoundedIcon />
-					</ToggleButton>
-				</ToggleButtonGroup>
+					<ToggleGroup.Item className="toggle-item" value="0" aria-label="Off">
+						<Cross2Icon />
+					</ToggleGroup.Item>
+					<ToggleGroup.Item className="toggle-item" value="1" aria-label="On">
+						<CheckIcon />
+					</ToggleGroup.Item>
+				</ToggleGroup.Root>
 			</div>
-			<div className="autoStart">
-				<Typography variant="subtitle1">Auto Start Pomodoros</Typography>
-				<ToggleButtonGroup
-					size="small"
+			<div className="setting-row">
+				<p className="subtitle1">Auto Start Pomodoros</p>
+				<ToggleGroup.Root
+					type="single"
+					className="toggle-group"
 					value={autoStart ? "1" : "0"}
-					exclusive
-					onChange={handleStartChange}
+					onValueChange={handleStartChange}
+					aria-label="Auto Start Pomodoros"
 				>
-					<ToggleButton value="0">
-						<ClearRoundedIcon />
-					</ToggleButton>
-					<ToggleButton value="1">
-						<DoneRoundedIcon />
-					</ToggleButton>
-				</ToggleButtonGroup>
+					<ToggleGroup.Item className="toggle-item" value="0" aria-label="Off">
+						<Cross2Icon />
+					</ToggleGroup.Item>
+					<ToggleGroup.Item className="toggle-item" value="1" aria-label="On">
+						<CheckIcon />
+					</ToggleGroup.Item>
+				</ToggleGroup.Root>
 			</div>
 		</>
 	)

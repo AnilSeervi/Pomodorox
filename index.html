@@ -8,6 +8,24 @@
 			href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap"
 			rel="stylesheet"
 		/>
+		<script>
+			// Apply the stored theme before first paint to avoid a light flash.
+			try {
+				var stored = localStorage.getItem("dark")
+				var dark =
+					stored === null
+						? matchMedia("(prefers-color-scheme: dark)").matches
+						: !!JSON.parse(stored)
+				var el = document.documentElement
+				el.dataset.theme = dark ? "dark" : "light"
+				el.style.setProperty("--invert", dark ? "0" : "1")
+				var clr = localStorage.getItem("themeClr")
+				el.style.setProperty(
+					"--themeClr",
+					"hsl(" + (clr ? JSON.parse(clr) : 200) + ",60%,65%)"
+				)
+			} catch (e) {}
+		</script>
 		<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 		<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />

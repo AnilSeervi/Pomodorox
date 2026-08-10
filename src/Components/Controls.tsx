@@ -1,26 +1,11 @@
 import { useCallback } from "react"
-import IconButton from "@mui/material/IconButton"
-import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded"
-import PauseIcon from "@mui/icons-material/Pause"
-import SkipNextRoundedIcon from "@mui/icons-material/SkipNextRounded"
-import ReplayRoundedIcon from "@mui/icons-material/ReplayRounded"
+import {
+	PauseIcon,
+	PlayIcon,
+	ResetIcon,
+	TrackNextIcon,
+} from "@radix-ui/react-icons"
 import { useTimerContext } from "../Hooks/Context"
-import { styled, SxProps } from "@mui/system"
-
-interface DivProps {
-	sx?: SxProps
-}
-
-const Div = styled("div")<DivProps>({
-	display: "flex",
-	justifyContent: "center",
-	alignItems: "center",
-	gap: "1.2vw",
-	position: "fixed",
-	bottom: "2%",
-	left: "50%",
-	transform: "translateX(-50%)",
-})
 
 const Controls = () => {
 	const {
@@ -54,33 +39,38 @@ const Controls = () => {
 		setIsPlaying(c => !c)
 	}, [])
 	return (
-		<Div>
+		<div className="controls">
 			<div>
-				<IconButton onClick={handleReset}>
-					<ReplayRoundedIcon sx={{ fontSize: "clamp(1.25rem,6vw,1.7rem)" }} />
-				</IconButton>
+				<button
+					type="button"
+					className="icon-btn"
+					onClick={handleReset}
+					aria-label="Reset timer"
+				>
+					<ResetIcon />
+				</button>
 			</div>
 			<div>
-				<IconButton onClick={handlePlayPause}>
-					{isPlaying ? (
-						<PauseIcon sx={{ fontSize: "clamp(2.1875rem,15vw,4rem)" }} />
-					) : (
-						<PlayArrowRoundedIcon
-							sx={{ fontSize: "clamp(2.1875rem,15vw,4rem)" }}
-						/>
-					)}
-				</IconButton>
+				<button
+					type="button"
+					className="icon-btn is-primary"
+					onClick={handlePlayPause}
+					aria-label={isPlaying ? "Pause timer" : "Start timer"}
+				>
+					{isPlaying ? <PauseIcon /> : <PlayIcon />}
+				</button>
 			</div>
 			<div>
-				<IconButton onClick={handleTimerStateChange}>
-					<SkipNextRoundedIcon
-						sx={{
-							fontSize: "clamp(1.25rem,6vw,1.7rem)",
-						}}
-					/>
-				</IconButton>
+				<button
+					type="button"
+					className="icon-btn"
+					onClick={handleTimerStateChange}
+					aria-label="Skip to next interval"
+				>
+					<TrackNextIcon />
+				</button>
 			</div>
-		</Div>
+		</div>
 	)
 }
 

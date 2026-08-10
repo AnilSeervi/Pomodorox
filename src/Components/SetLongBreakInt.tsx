@@ -1,20 +1,5 @@
-import Typography from "@mui/material/Typography"
+import { ChevronDownIcon, ChevronUpIcon } from "@radix-ui/react-icons"
 import { useTimerContext } from "../Hooks/Context"
-import ExpandLessRoundedIcon from "@mui/icons-material/ExpandLessRounded"
-import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded"
-import Button from "@mui/material/Button"
-import ButtonGroup from "@mui/material/ButtonGroup"
-import { styled, SxProps } from "@mui/system"
-
-interface DivProps {
-	sx?: SxProps
-}
-
-const Div = styled("div")<DivProps>({
-	display: "flex",
-	justifyContent: "space-between",
-	alignItems: "center",
-})
 
 const SetLongBreakInt = () => {
 	const { longBreakInt, setLongBreakInt } = useTimerContext()
@@ -29,28 +14,30 @@ const SetLongBreakInt = () => {
 	}
 
 	return (
-		<Div>
-			<Typography variant="subtitle1">Long Break Interval</Typography>
-			<ButtonGroup
-				disableElevation
-				variant="text"
-				size="medium"
-				color="inherit"
-				aria-label="Set Long break Interval"
-			>
-				<Button onClick={handleDecr}>
-					<ExpandMoreRoundedIcon />
-				</Button>
-				<Button disabled>
-					<Typography variant="body1" color="textPrimary" align="center">
-						{longBreakInt}
-					</Typography>
-				</Button>
-				<Button onClick={handleIncr}>
-					<ExpandLessRoundedIcon />
-				</Button>
-			</ButtonGroup>
-		</Div>
+		<div className="setting-row">
+			<p className="subtitle1">Long Break Interval</p>
+			<div className="btn-group" role="group" aria-label="Set Long break Interval">
+				<button
+					type="button"
+					className="btn"
+					onClick={handleDecr}
+					aria-label="Decrease long break interval"
+				>
+					<ChevronDownIcon />
+				</button>
+				<button type="button" className="btn" disabled>
+					<span className="btn-value">{longBreakInt}</span>
+				</button>
+				<button
+					type="button"
+					className="btn"
+					onClick={handleIncr}
+					aria-label="Increase long break interval"
+				>
+					<ChevronUpIcon />
+				</button>
+			</div>
+		</div>
 	)
 }
 

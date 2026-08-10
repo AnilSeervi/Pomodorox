@@ -1,44 +1,26 @@
-import { useEffect, useMemo } from "react"
-import { createTheme, ThemeProvider } from "@mui/material/styles"
-import CssBaseline from "@mui/material/CssBaseline"
+import { useEffect } from "react"
 import { useTimerContext } from "./Hooks/Context"
-import useMediaQuery from "@mui/material/useMediaQuery"
+import useMediaQuery from "./Hooks/useMediaQuery"
 import Home from "./Router/Home"
 
 function App() {
-	const { dark, setDark } = useTimerContext()
+	const { dark, setDark, root } = useTimerContext()
 	const media = useMediaQuery("(prefers-color-scheme: dark)")
+
 	useEffect(() => {
 		if (localStorage.getItem("dark") === null) {
 			setDark(media ? 1 : 0)
 		}
 	}, [media])
-	const theme = useMemo(
-		() =>
-			createTheme({
-				palette: {
-					primary: {
-						main: "#ff6347",
-					},
-					mode: dark ? "dark" : "light",
-					background: {
-						default: dark ? "#222" : "#fafafa",
-						paper: dark ? "#222" : "#fafafa",
-					},
-				},
-				typography: {
-					fontFamily: "'Montserrat', sans-serif",
-				},
-			}),
-		[dark]
-	)
 
-	return (
-		<ThemeProvider theme={theme}>
-			<CssBaseline />
-			<Home />
-		</ThemeProvider>
-	)
+	// Kept here, not in <ThemeMode />, so the mode is applied even while
+	// Settings is closed.
+	useEffect(() => {
+		root.dataset.theme = dark ? "dark" : "light"
+		root.style.setProperty("--invert", `${dark ? 0 : 1}`)
+	}, [dark])
+
+	return <Home />
 }
 
 export default App
